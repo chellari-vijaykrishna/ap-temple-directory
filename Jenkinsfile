@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -6,11 +5,19 @@ pipeline {
         maven 'maven'
     }
 
+    parameters {
+        choice(
+            name: 'BRANCH_NAME',
+            choices: ['main', 'dev', 'uat'],
+            description: 'Select Git branch'
+        )
+    }
+
     stages {
 
         stage('Check Out') {
             steps {
-                git branch: 'main',
+                git branch: "${params.BRANCH_NAME}",
                     url: 'https://github.com/chellari-vijaykrishna/ap-temple-directory.git'
             }
         }
@@ -55,5 +62,5 @@ pipeline {
                     '''
                 }
             }
-        }
     }
+}
